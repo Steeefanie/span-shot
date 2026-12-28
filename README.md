@@ -2,7 +2,7 @@
 
 English | [简体中文](README-CN.md)
 
-SpanShot captures a region of your screen or stitches a scrolling view into one image on Windows and macOS. Scroll down a long page or sideways across a wide table. Both apps use native system APIs and require no third-party runtime.
+Capture a screen region or stitch scrolling screenshots vertically or horizontally on Windows and macOS. Scroll down a long page or sideways across a wide table. Both apps use native system APIs and require no third-party runtime.
 
 ## Download
 

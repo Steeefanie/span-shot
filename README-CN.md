@@ -2,11 +2,9 @@
 
 [English](README.md) | 简体中文
 
-**SpanShot** 是一款极轻量级、零第三方依赖的原生截图与横纵长图拼接工具，支持**普通区域截图**、**纵向长截图（Vertical Scrolling Capture）**与**横向长截图（Horizontal Scrolling Capture）**。
+在 Windows 和 macOS 上截取屏幕区域，或将纵向、横向滚动截图拼接成长图。SpanShot 使用原生实现，无需第三方依赖。
 
----
-
-## 📦 下载安装（GitHub Releases）
+## 下载安装（GitHub Releases）
 
 请直接前往 [**GitHub Releases 页面**](https://github.com/Steeefanie/span-shot/releases/latest) 下载对应系统的安装包：
 
@@ -14,9 +12,7 @@
 - **macOS 版（Apple 芯片 M1/M2/M3/M4 推荐）**：下载 **`SpanShot_<版本号>_AppleSilicon.dmg`**（拖入 Applications 即可使用）
 - **macOS 版（Universal 通用版，支持 Apple 芯片 + Intel）**：下载 **`SpanShot_<版本号>_Universal.dmg`**（拖入 Applications 即可使用）
 
----
-
-## ✨ 核心特性
+## 核心特性
 
 1. **高精度横纵双轴拼接引擎 (`StitchEngine`)**
    - **超宽冻结列与固定表头剔除**：支持高达 **68% 屏宽**的左侧冻结列（如 Element UI / Ant Design / 飞书 / Excel 宽表）与底部/右侧滚动条自动剔除（两遍扫描算法，抗悬停高亮干扰）。
@@ -30,16 +26,12 @@
    - 单实例唤醒与托盘快捷菜单：已在后台运行时再次打开会自动唤出主窗口，支持单击托盘唤出及右键快捷切换各项配置。
    - 选区悬浮栏支持一键切换 **纵向长截 / 横向长截**，完成后在预览窗支持 **矩形/箭头/画笔标注、裁剪、撤销、钉在桌面（置顶贴图）、另存为、复制**。
 
----
-
-## 📁 仓库结构
+## 仓库结构
 
 - **`src/`、`assets/` & `build.ps1`（Windows 端源码与多分辨率剪刀图标）**：基于 C# + Win32 原生 API，使用系统内置 `csc.exe` 编译打包单文件。
 - **`macos/`（macOS 端源码）**：基于 Swift + AppKit + CoreGraphics，使用 `macos/build_dmg.sh` 编译打包。
 
----
-
-## 🛠 本地编译与自动化自测
+## 本地编译与自动化自测
 
 ### Windows (`SpanShot.exe`)
 ```powershell
