@@ -10,7 +10,7 @@ ICONSET_DIR="$BUILD_DIR/AppIcon.iconset"
 ICNS_FILE="$BUILD_DIR/AppIcon.icns"
 DMG_BG_DIR="$BUILD_DIR/dmg_bg"
 DMG_STAGE="$BUILD_DIR/dmg_stage"
-APP_VERSION="${SPANSHOT_VERSION:-1.2.2}"
+APP_VERSION="${SPANSHOT_VERSION:-1.2.3}"
 APP_VERSION="${APP_VERSION#v}"
 DMG_UNIVERSAL_OUT="$BUILD_DIR/SpanShot_v${APP_VERSION}_Universal.dmg"
 DMG_ARM64_OUT="$BUILD_DIR/SpanShot_v${APP_VERSION}_AppleSilicon.dmg"
@@ -100,8 +100,11 @@ if swiftc "${SWIFT_PROD_FLAGS[@]}" -target x86_64-apple-macosx14.0 "${PROD_SOURC
     lipo -create -output "$BUILD_DIR/SpanShot_universal" "$BUILD_DIR/SpanShot_arm64" "$BUILD_DIR/SpanShot_x86_64"
     chmod +x "$BUILD_DIR/SpanShot_universal"
 else
-    cp "$BUILD_DIR/SpanShot_arm64" "$BUILD_DIR/SpanShot_universal"
+    echo "Intel build failed; refusing to package a single-architecture Universal DMG" >&2
+    exit 1
 fi
+
+lipo -verify_arch arm64 x86_64 "$BUILD_DIR/SpanShot_universal"
 
 package_dmg() {
     local bin_src="$1"

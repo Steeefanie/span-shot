@@ -763,12 +763,12 @@ namespace SpanShot
 
         private static bool TestV120FeaturesAndLocalization()
         {
-            Console.WriteLine("\n[Test 7] v1.2.2 Parity (Version + 10-Language L10n + Window Shadow PNG + Ceramic Icon & Transparent Tray)");
+            Console.WriteLine("\n[Test 7] v1.2.3 Parity (Version + 10-Language L10n + Window Shadow PNG + Ceramic Icon & Transparent Tray)");
 
             // 1. Version check
-            if (!string.Equals(UpdateManager.CurrentVersion, "1.2.2", StringComparison.Ordinal))
+            if (!string.Equals(UpdateManager.CurrentVersion, "1.2.3", StringComparison.Ordinal))
             {
-                Console.WriteLine("  -> [FAIL] Expected version 1.2.2, got: " + UpdateManager.CurrentVersion);
+                Console.WriteLine("  -> [FAIL] Expected version 1.2.3, got: " + UpdateManager.CurrentVersion);
                 return false;
             }
             Console.WriteLine("  Version Check: v" + UpdateManager.CurrentVersion + " OK");
@@ -905,7 +905,7 @@ namespace SpanShot
                 Console.WriteLine("  Ceramic-White AppIcon & Transparent TrayIcon Verified OK");
             }
 
-            Console.WriteLine("  -> [PASS] All v1.2.2 Parity Checks Verified!");
+            Console.WriteLine("  -> [PASS] All v1.2.3 Parity Checks Verified!");
             return true;
         }
 

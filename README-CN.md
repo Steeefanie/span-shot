@@ -8,7 +8,7 @@
 
 ## 📦 下载安装（GitHub Releases）
 
-请直接前往 [**GitHub Releases 页面**](https://github.com/Steeefanie/SpanShot/releases/latest) 下载对应系统的安装包：
+请直接前往 [**GitHub Releases 页面**](https://github.com/Steeefanie/span-shot/releases/latest) 下载对应系统的安装包：
 
 - **Windows 版**：下载 **`SpanShot_<版本号>.exe`**（单文件绿色免安装，内置多尺寸高清图标，双击即用）
 - **macOS 版（Apple 芯片 M1/M2/M3/M4 推荐）**：下载 **`SpanShot_<版本号>_AppleSilicon.dmg`**（拖入 Applications 即可使用）

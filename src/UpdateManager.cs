@@ -28,8 +28,10 @@ namespace SpanShot
 
     internal static class UpdateManager
     {
-        public const string RepoLatestApiUrl = "https://api.github.com/repos/Steeefanie/SpanShot/releases/latest";
-        public const string RepoReleasesPageUrl = "https://github.com/Steeefanie/SpanShot/releases/latest";
+        private const string Repo = "Steeefanie/span-shot";
+        private const string Releases = "https://github.com/" + Repo + "/releases";
+        public const string RepoLatestApiUrl = "https://api.github.com/repos/" + Repo + "/releases/latest";
+        public const string RepoReleasesPageUrl = Releases + "/latest";
 
         public static string CurrentVersion
         {
@@ -51,7 +53,7 @@ namespace SpanShot
                     }
                 }
                 catch { }
-                return "1.2.2";
+                return "1.2.3";
             }
         }
 
@@ -210,13 +212,13 @@ namespace SpanShot
                 string normLocal = NormalizeVersionString(localVersion);
                 bool isNewer = CompareSemanticVersions(normRemote, normLocal) > 0;
 
-                string htmlUrl = "https://github.com/Steeefanie/SpanShot/releases/tag/" + tagName;
+                string htmlUrl = Releases + "/tag/" + tagName;
                 string winName = string.Format("SpanShot_v{0}.exe", normRemote);
-                string winUrl = string.Format("https://github.com/Steeefanie/SpanShot/releases/download/{0}/{1}", tagName, winName);
+                string winUrl = string.Format(Releases + "/download/{0}/{1}", tagName, winName);
 
                 if (isNewer && !ProbeAssetExists(winUrl))
                 {
-                    string legacyUrl = string.Format("https://github.com/Steeefanie/SpanShot/releases/download/{0}/SpanShot.exe", tagName);
+                    string legacyUrl = string.Format(Releases + "/download/{0}/SpanShot.exe", tagName);
                     if (ProbeAssetExists(legacyUrl))
                     {
                         winName = "SpanShot.exe";
@@ -256,6 +258,7 @@ namespace SpanShot
                 req.Method = followRedirect ? "HEAD" : "GET";
                 req.UserAgent = "SpanShot-Updater/" + CurrentVersion;
                 req.AllowAutoRedirect = followRedirect;
+                req.MaximumAutomaticRedirections = 5;
                 req.Timeout = 12000;
                 req.ReadWriteTimeout = 12000;
                 req.Proxy = WebRequest.DefaultWebProxy;

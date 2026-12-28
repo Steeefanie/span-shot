@@ -15,10 +15,11 @@ public final class UpdateCheckResult {
 
 /// Online update checker and in-app DMG update puller (1:1 port of src/UpdateManager.cs for macOS).
 public enum UpdateManager {
-    public static let currentVersion = "1.2.2"
-    public static let releasesLatestApiUrl = "https://api.github.com/repos/Steeefanie/SpanShot/releases/latest"
-    public static let releasesLatestWebUrl = "https://github.com/Steeefanie/SpanShot/releases/latest"
-    public static let releasesPageUrl = "https://github.com/Steeefanie/SpanShot/releases"
+    public static let currentVersion = "1.2.3"
+    private static let repository = "Steeefanie/span-shot"
+    public static let releasesLatestApiUrl = "https://api.github.com/repos/\(repository)/releases/latest"
+    public static let releasesLatestWebUrl = "\(releasesPageUrl)/latest"
+    public static let releasesPageUrl = "https://github.com/\(repository)/releases"
 
     private static var preferredMacArchSuffix: String {
         #if arch(arm64)
@@ -116,10 +117,10 @@ public enum UpdateManager {
         if let anyDmg = dmgUrls.first {
             return anyDmg
         }
-        return "https://github.com/Steeefanie/SpanShot/releases/download/\(tag)/SpanShot_\(tag)_\(preferredMacArchSuffix)"
+        return "\(releasesPageUrl)/download/\(tag)/SpanShot_\(tag)_\(preferredMacArchSuffix)"
     }
 
-    private final class NoRedirectDelegate: NSObject, URLSessionTaskDelegate {
+    private final class ReleaseRedirectDelegate: NSObject, URLSessionTaskDelegate {
         func urlSession(
             _ session: URLSession,
             task: URLSessionTask,
@@ -127,7 +128,12 @@ public enum UpdateManager {
             newRequest request: URLRequest,
             completionHandler: @escaping (URLRequest?) -> Void
         ) {
-            completionHandler(nil)
+            guard let url = request.url, url.scheme == "https", url.host == "github.com",
+                  url.path.hasSuffix("/releases/latest") else {
+                completionHandler(nil)
+                return
+            }
+            completionHandler(request)
         }
     }
 
@@ -137,7 +143,8 @@ public enum UpdateManager {
         req.httpMethod = "GET"
         req.setValue("SpanShot-Updater/\(currentVersion)", forHTTPHeaderField: "User-Agent")
 
-        let session = URLSession(configuration: .ephemeral, delegate: NoRedirectDelegate(), delegateQueue: nil)
+        let session = URLSession(configuration: .ephemeral, delegate: ReleaseRedirectDelegate(), delegateQueue: nil)
+        defer { session.invalidateAndCancel() }
         let sem = DispatchSemaphore(value: 0)
         var locationHeader: String?
 
@@ -151,7 +158,8 @@ public enum UpdateManager {
         task.resume()
         _ = sem.wait(timeout: .now() + 11.0)
 
-        guard let loc = locationHeader, !loc.isEmpty else { return nil }
+        guard let loc = locationHeader, let target = URL(string: loc, relativeTo: url),
+              target.scheme == "https", target.host == "github.com" else { return nil }
         let marker = "/releases/tag/"
         guard let range = loc.range(of: marker, options: .caseInsensitive) else { return nil }
         let rawTag = String(loc[range.upperBound...])
@@ -161,8 +169,8 @@ public enum UpdateManager {
         let res = UpdateCheckResult()
         res.tagName = tag
         res.latestVersion = normalizeVersion(tag)
-        res.htmlUrl = "https://github.com/Steeefanie/SpanShot/releases/tag/\(tag)"
-        res.downloadUrl = "https://github.com/Steeefanie/SpanShot/releases/download/\(tag)/SpanShot_\(tag)_\(preferredMacArchSuffix)"
+        res.htmlUrl = "\(releasesPageUrl)/tag/\(tag)"
+        res.downloadUrl = "\(releasesPageUrl)/download/\(tag)/SpanShot_\(tag)_\(preferredMacArchSuffix)"
         res.isNewer = isVersionNewer(candidate: res.latestVersion, current: currentVersion)
         res.success = true
         return res

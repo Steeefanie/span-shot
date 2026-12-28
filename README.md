@@ -6,7 +6,7 @@ SpanShot captures a region of your screen or stitches a scrolling view into one 
 
 ## Download
 
-Choose a file from the [latest release](https://github.com/Steeefanie/SpanShot/releases/latest). Replace `<version>` with the release tag, such as `v1.2.2`.
+Choose a file from the [latest release](https://github.com/Steeefanie/span-shot/releases/latest). Replace `<version>` with the release tag, such as `v1.2.3`.
 
 | Platform | File | Installation |
 | --- | --- | --- |
