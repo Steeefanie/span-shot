@@ -39,7 +39,7 @@ The stitching engine (`StitchEngine`) handles tables with frozen columns, repeat
 
 ### Windows
 
-The C# implementation in `src/` uses Win32. The build script uses `csc.exe` and the icons in `assets/` to produce a single executable. Run the build and self-test from the repository root.
+The C# implementation in `windows/src/` uses Win32. The build script uses `csc.exe` and the icons in `windows/assets/` to produce a single executable. Run the build and self-test from the repository root.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\build.ps1

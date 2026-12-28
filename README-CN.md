@@ -28,7 +28,7 @@
 
 ## 仓库结构
 
-- **`src/`、`assets/` & `build.ps1`（Windows 端源码与多分辨率剪刀图标）**：基于 C# + Win32 原生 API，使用系统内置 `csc.exe` 编译打包单文件。
+- **`windows/src/`、`windows/assets/` & `build.ps1`（Windows 端源码与多分辨率剪刀图标）**：基于 C# + Win32 原生 API，使用系统内置 `csc.exe` 编译打包单文件。
 - **`macos/`（macOS 端源码）**：基于 Swift + AppKit + CoreGraphics，使用 `macos/build_dmg.sh` 编译打包。
 
 ## 本地编译与自动化自测
