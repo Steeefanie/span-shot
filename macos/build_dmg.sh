@@ -104,7 +104,11 @@ else
     exit 1
 fi
 
-lipo -verify_arch arm64 x86_64 "$BUILD_DIR/SpanShot_universal"
+archs=$(lipo -archs "$BUILD_DIR/SpanShot_universal")
+if [[ " $archs " != *" arm64 "* || " $archs " != *" x86_64 "* ]]; then
+    echo "Unexpected Universal architectures: $archs" >&2
+    exit 1
+fi
 
 package_dmg() {
     local bin_src="$1"
